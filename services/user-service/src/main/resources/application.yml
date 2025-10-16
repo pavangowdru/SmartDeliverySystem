@@ -1,0 +1,47 @@
+#server:
+#  port: 8080
+
+cache:
+  users:
+    ttl: 3600 # 1 hour
+  products:
+    ttl: 1800 # 30 minutes
+  sessions:
+    ttl: 86400 # 24 hours
+
+spring:
+  application:
+    name: user-service
+  profiles:
+    active: default
+  config:
+    import: optional:configserver:http://localhost:8888
+  cache:
+    type: simple  # Use simple in-memory cache instead of Redis
+    cache-names: users,user-profiles
+  # redis:
+  #   host: localhost
+  #   port: 6379
+  #   timeout: 2000ms
+  #   jedis:
+  #     pool:
+  #       max-active: 8
+  #       max-idle: 8
+  #       min-idle: 0
+  data:
+    redis:
+      repositories:
+        enabled: false  # Disable Redis repositories, use only for caching
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true

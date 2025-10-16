@@ -1,0 +1,132 @@
+version: "3.8"
+
+# Quick start Docker Compose for local development
+# Uses H2 databases and minimal setup
+
+services:
+  # Service Discovery - Always starts first
+  eureka-server:
+    build:
+      context: .
+      dockerfile: Infrastructure/eureka-server/Dockerfile
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - smartdelivery-network
+
+  # Configuration Server - Starts after Eureka
+  config-server:
+    build:
+      context: .
+      dockerfile: Infrastructure/config-server/Dockerfile
+    container_name: config-server
+    ports:
+      - "8888:8888"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE=http://eureka-server:8761/eureka/
+    depends_on:
+      - eureka-server
+    networks:
+      - smartdelivery-network
+
+  # API Gateway - Starts after Config Server
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Infrastructure/api-gateway/Dockerfile
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+      - JWT_SECRET=${JWT_SECRET:-defaultSecretForDevelopmentOnly123456789012345678901234567890}
+    depends_on:
+      - eureka-server
+      - config-server
+    networks:
+      - smartdelivery-network
+
+  # User Service
+  user-service:
+    build:
+      context: .
+      dockerfile: services/user-service/Dockerfile
+    container_name: user-service
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+      - JWT_SECRET=${JWT_SECRET:-defaultSecretForDevelopmentOnly123456789012345678901234567890}
+    depends_on:
+      - eureka-server
+      - config-server
+    networks:
+      - smartdelivery-network
+
+  # Restaurant Service
+  restaurant-service:
+    build:
+      context: .
+      dockerfile: services/restaurant-service/Dockerfile
+    container_name: restaurant-service
+    ports:
+      - "8082:8082"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+    depends_on:
+      - eureka-server
+      - config-server
+    networks:
+      - smartdelivery-network
+
+  # Order Service
+  order-service:
+    build:
+      context: .
+      dockerfile: services/order-service/Dockerfile
+    container_name: order-service
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+    depends_on:
+      - eureka-server
+      - config-server
+      - user-service
+      - restaurant-service
+    networks:
+      - smartdelivery-network
+
+  # Payment Service
+  payment-service:
+    build:
+      context: .
+      dockerfile: services/payment-service/Dockerfile
+    container_name: payment-service
+    ports:
+      - "8084:8084"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+    depends_on:
+      - eureka-server
+      - config-server
+    networks:
+      - smartdelivery-network
+
+networks:
+  smartdelivery-network:
+    driver: bridge

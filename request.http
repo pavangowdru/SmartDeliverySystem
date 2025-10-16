@@ -1,0 +1,95 @@
+
+### Test Signup
+POST http://localhost:8080/auth/signup
+Content-Type: application/json
+
+{
+  "username": "jack",
+  "password": "1234",
+  "role": "ROLE_USER"
+}
+
+### Test Signup
+POST http://localhost:8080/auth/signup
+Content-Type: application/json
+
+{
+  "username": "mary",
+  "password": "1234",
+  "role": "ROLE_ADMIN"
+}
+
+### Test Login
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "jack",
+  "password": "1234"
+}
+
+### Test Login
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "mary",
+  "password": "1234"
+}
+
+### Test Protected Endpoint (use JWT token from login response)
+GET http://localhost:8080/user/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqYWNrIiwicm9sZSI6IlJPTEVfVVNFUiIsImlhdCI6MTc1ODI2NjIxOSwiZXhwIjoxNzU4MjY3NjU5fQ.Rtw0sm_zEyiMv0GTYr6aJOuzEFkr4d2glDc_ls-nh84
+
+
+### GET Restaurants Jack
+GET http://localhost:8081/restaurants
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqYWNrIiwicm9sZSI6IlJPTEVfVVNFUiIsImlhdCI6MTc1ODI2NjIxOSwiZXhwIjoxNzU4MjY3NjU5fQ.Rtw0sm_zEyiMv0GTYr6aJOuzEFkr4d2glDc_ls-nh84
+
+
+### ADD Restaurants Jack
+POST http://localhost:8081/restaurants
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqYWNrIiwicm9sZSI6IlJPTEVfVVNFUiIsImlhdCI6MTc1ODI2NjIxOSwiZXhwIjoxNzU4MjY3NjU5fQ.Rtw0sm_zEyiMv0GTYr6aJOuzEFkr4d2glDc_ls-nh84
+Content-Type: application/json
+
+{
+  "name": "Jack's Diner",
+  "location": "123 Main St"
+}
+
+
+### GET Restaurants Mary
+GET http://localhost:8081/restaurants
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYXJ5Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJpYXQiOjE3NTgyNjYyNTEsImV4cCI6MTc1ODI2NzY5MX0.rzNOW0cYN185n7wKmHcRFz3bcpqoLkfQZojAfaxj8no
+
+
+### ADD Restaurants Mary
+POST http://localhost:8081/restaurants
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYXJ5Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJpYXQiOjE3NTgyNjYyNTEsImV4cCI6MTc1ODI2NzY5MX0.rzNOW0cYN185n7wKmHcRFz3bcpqoLkfQZojAfaxj8no
+Content-Type: application/json
+
+{
+  "name": "Mary's Cafe",
+  "location": "456 Elm St"
+}
+
+### Update Restaurants Mary
+PUT http://localhost:8081/restaurants/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYXJ5Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJpYXQiOjE3NTgyNjYyNTEsImV4cCI6MTc1ODI2NzY5MX0.rzNOW0cYN185n7wKmHcRFz3bcpqoLkfQZojAfaxj8no
+Content-Type: application/json
+
+{
+  "name": "Mary's Updated Cafe",
+  "location": "789 Oak St"
+}
+
+
+### Delete Restaurants Mary
+DELETE http://localhost:8081/restaurants/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYXJ5Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJpYXQiOjE3NTgyNjYyNTEsImV4cCI6MTc1ODI2NzY5MX0.rzNOW0cYN185n7wKmHcRFz3bcpqoLkfQZojAfaxj8no
+
+
+###
+
+GET http://localhost:8085/users/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYXJ5Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJpYXQiOjE3NTgyODUyNTAsImV4cCI6MTc1ODI4NjY5MH0.xa5tNeZyqT3fOzjV-XFjsawYi0Q3H5N-z-rb4Z3JkJQ

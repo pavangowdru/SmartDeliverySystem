@@ -1,0 +1,39 @@
+# Ignore unnecessary files for Docker builds
+.git
+.gitignore
+README.md
+HELP.md
+CACHING_GUIDE.md
+CACHING_IMPLEMENTATION.md
+CONVERSATION_HISTORY.md
+request.http
+*.http
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build artifacts not needed in Docker context
+target/
+.mvn/
+mvnw
+mvnw.cmd
+
+# Environment files
+.env
+.env.*
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp

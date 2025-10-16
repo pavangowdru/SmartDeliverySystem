@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: api-gateway
+  main:
+    web-application-type: reactive
+  config:
+    import: optional:configserver:http://localhost:8888
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false  # Use explicit routes for full control
+      routes:
+        - id: user-service-route
+          #uri: lb://USER-SERVICE  # Load balanced via Eureka
+          uri: http://localhost:8081
+          predicates:
+            - Path=/user-service/**
+          filters:
+            - StripPrefix=1
+        - id: restaurant-service-route
+          #uri: lb://RESTAURANT-SERVICE
+          uri: http://localhost:8082
+          predicates:
+            - Path=/restaurant-service/**
+          filters:
+            - StripPrefix=1
+        - id: order-service-route
+          #uri: lb://ORDER-SERVICE
+          uri: http://localhost:8083
+          predicates:
+            - Path=/order-service/**
+          filters:
+            - StripPrefix=1            

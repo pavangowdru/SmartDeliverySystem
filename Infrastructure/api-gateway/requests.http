@@ -1,0 +1,127 @@
+###
+
+GET http://localhost:8080/user-service/auth
+
+### Test Signup - Valid Request
+POST http://localhost:8080/user-service/auth/signup
+Content-Type: application/json
+
+{
+  "username": "jack",
+  "password": "1234",
+  "role": "ROLE_USER"
+}
+
+### Test Validation - Null Password
+POST http://localhost:8080/user-service/auth/signup
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": null,
+  "role": "ROLE_USER"
+}
+
+### Test Validation - Empty Password
+POST http://localhost:8080/user-service/auth/signup
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "",
+  "role": "ROLE_USER"
+}
+
+### Test Validation - Missing Password Field
+POST http://localhost:8080/user-service/auth/signup
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "role": "ROLE_USER"
+}
+
+### Test Validation - Null Username
+POST http://localhost:8080/user-service/auth/signup
+Content-Type: application/json
+
+{
+  "username": null,
+  "password": "1234",
+  "role": "ROLE_USER"
+}
+
+### Test Signup
+POST http://localhost:8080/user-service/auth/signup
+Content-Type: application/json
+
+{
+  "username": "mary",
+  "password": "1234",
+  "role": "ROLE_ADMIN"
+}
+
+### Test Login
+POST http://localhost:8080/user-service/auth/login
+Content-Type: application/json
+
+{
+  "username": "jack",
+  "password": "1234"
+}
+
+### Test Login
+POST http://localhost:8080/user-service/auth/login
+Content-Type: application/json
+
+{
+  "username": "mary",
+  "password": "1234"
+}
+
+### Access Protected Resource with JWT
+
+GET http://localhost:8080/user-service/user/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYXJ5Iiwicm9sZSI6IlJPTEVfQURNSU4iLCJpYXQiOjE3NTg3MjU4NzIsImV4cCI6MTc1ODcyNzMxMn0.4D29d7V3nLHCqjKGgH1Xc9g3_xKPyNMZYwiF_aYMyF4
+
+
+### Check Restuarant Service
+
+GET http://localhost:8080/restaurant-service/restaurants
+Content-Type: application/json
+
+
+###
+
+GET http://localhost:8080/restaurant-service/restaurants/1
+Content-Type: application/json
+
+
+### Create Restaurant
+
+POST http://localhost:8080/restaurant-service/restaurants
+Content-Type: application/json
+
+{
+  "name": "Pizza Place",
+  "location": "123 Main St"
+}
+
+### Check Order Service
+
+GET http://localhost:8080/order-service/orders
+Content-Type: application/json
+
+
+### Create Order (Form Parameters)
+
+POST http://localhost:8080/order-service/orders?userId=1&restaurantId=1&item=pizza&qty=2
+Content-Type: application/x-www-form-urlencoded
+
+
+### Check Health
+
+GET http://localhost:8083/actuator/health
+
+###
+GET http://localhost:8083/actuator/health/circuitbreakers
